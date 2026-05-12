@@ -1,0 +1,9 @@
+{
+  "name": "com.jk.weather",
+  "version": "3.0.0",
+  "description": "Weather plugin for Stream Deck / OpenDeck",
+  "main": "plugin/main.js",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

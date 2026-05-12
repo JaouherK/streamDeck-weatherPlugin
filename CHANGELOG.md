@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.0] - 2026-05-12
+
+### Added
+
+- OpenDeck (Linux) support via a new Node.js backend (`plugin/main.js`)
+- `CodePathLin`, `Nodejs.Version`, `linux` platform entry, and top-level `UUID` in manifest
+- `package.json` declaring `ws` dependency
+
+### Changed
+
+- Split plugin backend into two entry points: `plugin/main.js` (Node.js, Linux/OpenDeck) and `plugin/main-browser.js` (browser, Mac/Windows). Mac/Windows behavior is unchanged.
+- Fixed `FontSize` value type from string to number in manifest
+
 ## [2.1.2] - 2020-06-25
 
 ### Added
@@ -95,3 +108,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [2.1.0]: https://github.com/JaouherK/streamDeck-weatherPlugin/releases/tag/v2.1.0
 [2.1.1]: https://github.com/JaouherK/streamDeck-weatherPlugin/releases/tag/v2.1.1
 [2.1.2]: https://github.com/JaouherK/streamDeck-weatherPlugin/releases/tag/v2.1.2
+[3.0.0]: https://github.com/JaouherK/streamDeck-weatherPlugin/releases/tag/v3.0.0

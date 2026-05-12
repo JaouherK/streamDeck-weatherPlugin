@@ -3,3 +3,5 @@
 
 # vscode project files
 .vscode
+
+*node_modules

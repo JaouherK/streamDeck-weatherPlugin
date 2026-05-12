@@ -7,7 +7,7 @@
         {
           "Image": "resources/actionDefaultImage",
           "TitleAlignment": "bottom",
-          "FontSize": "10"
+          "FontSize": 10
         }
       ],
       "SupportedInMultiActions": true,
@@ -16,14 +16,16 @@
     }
   ],
   "SDKVersion": 2,
+  "UUID": "com.jk.weather",
   "Author": "Jaouher Kharrat",
   "CodePath": "plugin/main.html",
+  "CodePathLin": "plugin/main.js",
   "Description": "Get current weather condition and temperature of a given city",
   "Name": "Weather",
   "Icon": "resources/pluginIcon",
   "PropertyInspectorPath": "pi/main_pi.html",
   "URL": "https://github.com/JaouherK",
-  "Version": "2.1.2",
+  "Version": "3.0.0",
   "OS": [
     {
       "Platform": "mac",
@@ -32,8 +34,14 @@
     {
       "Platform": "windows",
       "MinimumVersion": "10"
+    },
+    {
+      "Platform": "linux"
     }
   ],
+  "Nodejs": {
+    "Version": "20"
+  },
   "Software": {
     "MinimumVersion": "4.1"
   }
