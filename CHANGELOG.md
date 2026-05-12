@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.1] - 2026-05-12
+
+### Changed
+
+- Renamed plugin to **OpenWeather** (`com.garrettfaucher.openweather`). Existing installations must be removed and reinstalled.
+- Removed binary releases from the repository. Install by copying the `Sources/com.garrettfaucher.openweather.sdPlugin` directory manually.
+- Updated author to Garrett Faucher.
+
 ## [3.1.0] - 2026-05-12
 
 ### Changed
@@ -116,3 +124,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [2.1.2]: https://github.com/JaouherK/streamDeck-weatherPlugin/releases/tag/v2.1.2
 [3.0.0]: https://github.com/JaouherK/streamDeck-weatherPlugin/releases/tag/v3.0.0
 [3.1.0]: https://github.com/JaouherK/streamDeck-weatherPlugin/releases/tag/v3.1.0
+[3.1.1]: https://github.com/garrettfaucher/streamDeck-weatherPlugin/releases/tag/v3.1.1

@@ -2,7 +2,7 @@
   "Actions": [
     {
       "Icon": "resources/actionIcon",
-      "Name": "Weather",
+      "Name": "OpenWeather",
       "States": [
         {
           "Image": "resources/actionDefaultImage",
@@ -12,20 +12,20 @@
       ],
       "SupportedInMultiActions": true,
       "Tooltip": "Get current weather condition and temperature of a given city",
-      "UUID": "com.jk.weather.action"
+      "UUID": "com.garrettfaucher.openweather.action"
     }
   ],
   "SDKVersion": 2,
-  "UUID": "com.jk.weather",
-  "Author": "Jaouher Kharrat",
+  "UUID": "com.garrettfaucher.openweather",
+  "Author": "Garrett Faucher",
   "CodePath": "plugin/main.html",
   "CodePathLin": "plugin/main.js",
   "Description": "Get current weather condition and temperature of a given city",
-  "Name": "Weather",
+  "Name": "OpenWeather",
   "Icon": "resources/pluginIcon",
   "PropertyInspectorPath": "pi/main_pi.html",
-  "URL": "https://github.com/JaouherK",
-  "Version": "3.1.0",
+  "URL": "https://github.com/garrettfaucher/streamDeck-weatherPlugin",
+  "Version": "3.1.1",
   "OS": [
     {
       "Platform": "mac",
