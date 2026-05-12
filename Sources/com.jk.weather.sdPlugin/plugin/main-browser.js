@@ -165,20 +165,71 @@ function prepareTemperature(response, unit, roundDegree) {
   return temp;
 }
 
+const OWM_ICONS = {
+  "01d": "clear-day",              "01n": "clear-night",
+  "02d": "partly-cloudy-day",      "02n": "partly-cloudy-night",
+  "03d": "cloudy",                 "03n": "cloudy",
+  "04d": "overcast-day",           "04n": "overcast-night",
+  "09d": "rain",                   "09n": "rain",
+  "10d": "partly-cloudy-day-rain", "10n": "partly-cloudy-night-rain",
+  "11d": "thunderstorms-day",      "11n": "thunderstorms-night",
+  "13d": "snow",                   "13n": "snow",
+  "50d": "mist",                   "50n": "mist",
+};
+
+const WAPI_ICONS = {
+  1000: { day: "clear-day",                  night: "clear-night" },
+  1003: { day: "partly-cloudy-day",          night: "partly-cloudy-night" },
+  1006: "cloudy",
+  1009: { day: "overcast-day",               night: "overcast-night" },
+  1030: "mist",
+  1063: { day: "partly-cloudy-day-rain",     night: "partly-cloudy-night-rain" },
+  1066: { day: "partly-cloudy-day-snow",     night: "partly-cloudy-night-snow" },
+  1069: { day: "partly-cloudy-day-sleet",    night: "partly-cloudy-night-sleet" },
+  1072: { day: "partly-cloudy-day-sleet",    night: "partly-cloudy-night-sleet" },
+  1087: { day: "thunderstorms-day",          night: "thunderstorms-night" },
+  1114: "snow", 1117: "snow",
+  1135: { day: "fog-day",                    night: "fog-night" },
+  1147: { day: "fog-day",                    night: "fog-night" },
+  1150: "drizzle", 1153: "drizzle",
+  1168: "sleet",   1171: "sleet",
+  1180: { day: "partly-cloudy-day-rain",     night: "partly-cloudy-night-rain" },
+  1183: "rain", 1186: "rain", 1189: "rain", 1192: "rain", 1195: "rain",
+  1198: "sleet", 1201: "sleet",
+  1204: "sleet", 1207: "sleet",
+  1210: { day: "partly-cloudy-day-snow",     night: "partly-cloudy-night-snow" },
+  1213: "snow", 1216: "snow", 1219: "snow", 1222: "snow", 1225: "snow",
+  1237: "hail",
+  1240: "rain", 1243: "rain", 1246: "rain",
+  1249: "sleet", 1252: "sleet",
+  1255: "snow", 1258: "snow",
+  1261: "hail", 1264: "hail",
+  1273: { day: "thunderstorms-day-rain",     night: "thunderstorms-night-rain" },
+  1276: { day: "thunderstorms-day-rain",     night: "thunderstorms-night-rain" },
+  1279: { day: "thunderstorms-day-snow",     night: "thunderstorms-night-snow" },
+  1282: { day: "thunderstorms-day-snow",     night: "thunderstorms-night-snow" },
+};
+
+function meteoconUrl(name) {
+  return `https://cdn.jsdelivr.net/gh/basmilius/weather-icons@v2.0.0/production/fill/all/${name}.svg`;
+}
+
 function prepareIconUrl(response) {
-  const defaultImg =
-    "https://raw.githubusercontent.com/JaouherK/streamDeck-weatherPlugin/master/Sources/com.jk.weather.sdPlugin/resources/actionIcon.png";
   switch (provider) {
-    case "weatherApi":
-      return response.current.condition.icon != null
-        ? "https:" + response.current.condition.icon
-        : defaultImg;
-    case "openWeatherMap":
-      return response.weather[0].icon != null
-        ? "https://openweathermap.org/img/wn/" + response.weather[0].icon + ".png"
-        : defaultImg;
+    case "weatherApi": {
+      const code = response.current?.condition?.code;
+      const isDay = response.current?.is_day === 1;
+      const entry = WAPI_ICONS[code];
+      if (!entry) return meteoconUrl("not-available");
+      const name = typeof entry === "string" ? entry : (isDay ? entry.day : entry.night);
+      return meteoconUrl(name);
+    }
+    case "openWeatherMap": {
+      const code = response.weather?.[0]?.icon;
+      return meteoconUrl(OWM_ICONS[code] || "not-available");
+    }
   }
-  return defaultImg;
+  return meteoconUrl("not-available");
 }
 
 function setImageAndCity(response, context, city, displayCity) {

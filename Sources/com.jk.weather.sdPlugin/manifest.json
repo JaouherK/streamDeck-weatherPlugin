@@ -25,7 +25,7 @@
   "Icon": "resources/pluginIcon",
   "PropertyInspectorPath": "pi/main_pi.html",
   "URL": "https://github.com/JaouherK",
-  "Version": "3.0.0",
+  "Version": "3.1.0",
   "OS": [
     {
       "Platform": "mac",

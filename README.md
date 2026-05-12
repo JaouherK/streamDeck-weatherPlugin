@@ -48,3 +48,5 @@ In the Release folder, you can find the file `com.jk.weather.streamDeckPlugin`. 
 The `Sources` folder contains the source code of the plugin.
 
 Application main icon made by [Smashicons](https://www.flaticon.com/authors/smashicons) from [www.flaticon.com](https://www.flaticon.com/)
+
+Weather icons from [Meteocons](https://github.com/basmilius/weather-icons) by Bas Milius (MIT).
