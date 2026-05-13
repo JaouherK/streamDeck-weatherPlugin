@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>com.garrettfaucher.openweather.pi</title>
+    <link rel="stylesheet" href="sdpi.css" />
+    <script src="main_pi.js"></script>
+  </head>
+
+  <body onload="updateSettings();updateGlobal();">
+    <div class="sdpi-wrapper">
+      <div class="sdpi-item" id="apiProviderContainer">
+        <div class="sdpi-item-label">Provider</div>
+        <select
+          class="sdpi-item-value select"
+          id="provider"
+          onchange="updateGlobal()"
+        >
+          <option value="weatherApi">Weather API</option>
+          <option value="openWeatherMap">Open Weather</option>
+        </select>
+      </div>
+      <div class="sdpi-item">
+        <details class="message info">
+          <summary>
+            Please do not set a title or an image for this plugin as they are
+            being generated on the fly!
+          </summary>
+        </details>
+      </div>
+
+      <div class="sdpi-heading">API SETUP</div>
+
+      <div class="sdpi-item">
+        <div class="sdpi-item-label">API Key</div>
+        <input
+          class="sdpi-item-value"
+          id="apiKey"
+          value=""
+          onchange="updateGlobal()"
+          placeholder="Enter your WeatherApi Key"
+          required
+        />
+      </div>
+      <div class="sdpi-item">
+        <div class="sdpi-item-label">City Name</div>
+        <input
+          class="sdpi-item-value"
+          id="cityName"
+          value=""
+          onchange="updateSettings()"
+          placeholder="Enter the city for the current weather details"
+          required
+        />
+      </div>
+
+      <div class="sdpi-item">
+        <div class="sdpi-item-label">Temperature</div>
+        <select
+          class="sdpi-item-value select"
+          id="unit"
+          onchange="updateSettings()"
+        >
+          <option value="celsius">Celsius °C</option>
+          <option value="fahrenheit">Fahrenheit °F</option>
+        </select>
+      </div>
+
+      <div class="sdpi-item">
+        <div class="sdpi-item-label">Fetch frequency</div>
+        <select
+          class="sdpi-item-value select"
+          id="frequency"
+          onchange="updateSettings()"
+        >
+          <option value="0">On push</option>
+          <option value="600000">10 Minutes</option>
+          <option value="1800000">30 Minutes</option>
+          <option value="3600000">1 Hour</option>
+        </select>
+      </div>
+
+      <div class="sdpi-item">
+        <div class="sdpi-item-label">Display city name</div>
+        <select
+          class="sdpi-item-value select"
+          id="displayCity"
+          onchange="updateSettings()"
+        >
+          <option value="0">Hide</option>
+          <option value="1">Show in top left</option>
+          <option value="2">Show in top right</option>
+          <option value="3">Show in bottom left</option>
+          <option value="4">Show in bottom right</option>
+        </select>
+      </div>
+
+      <div class="sdpi-item">
+        <div class="sdpi-item-label">Round to closest degree</div>
+        <select
+          class="sdpi-item-value select"
+          id="roundDegree"
+          onchange="updateSettings()"
+        >
+          <option value="true">Yes</option>
+          <option value="false">No</option>
+        </select>
+      </div>
+
+      <div class="sdpi-item">
+        <button class="sdpi-item-value" onclick="openPage(getProviderUrl())">
+          Get my API key
+        </button>
+        <button
+          class="sdpi-item-value"
+          onclick="openPage('github.com/JaouherK/streamDeck-weatherPlugin/issues/new?assignees=JaouherK&labels=bug&template=bug_report.md&title=Bug+report')"
+        >
+          Report bug
+        </button>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,7 +1,2 @@
-# IntelliJ project files
-.idea
-
-# vscode project files
-.vscode
-
-*node_modules
+/target
+assets/oa*
