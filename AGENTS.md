@@ -42,10 +42,10 @@ Edition 2024 — requires Rust 1.85+.
 - `key_down` and `did_receive_settings` both call `force_refresh()` which sends a `notify_one()`.
 - Frequency is read from the instance's `WeatherSettings.frequency` on each loop iteration.
 
-## Animated icons
+## Icons
 
-Icons are fetched at runtime from `cdn.jsdelivr.net/gh/basmilius/weather-icons@v2.0.0/production/fill/animated/`.
-They are animated SVGs — sent as `data:image/svg+xml;base64,...`. Whether they animate depends on the host's SVG rendering support.
+Icons are fetched at runtime from `cdn.jsdelivr.net/gh/basmilius/weather-icons@v2.0.0/production/fill/all/`.
+They are sent as `data:image/svg+xml;base64,...`. OpenDeck rasterizes images to a single JPEG frame via `<img>` + `canvas.drawImage()`, so animation never runs — the static frame is what appears on the key. The `all/` path is correct for v2.0.0 of the icon set; `animated/` does not exist at that tag.
 
 ## Reference
 
