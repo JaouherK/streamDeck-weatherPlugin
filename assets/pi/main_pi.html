@@ -9,17 +9,6 @@
 
   <body onload="updateSettings();updateGlobal();">
     <div class="sdpi-wrapper">
-      <div class="sdpi-item" id="apiProviderContainer">
-        <div class="sdpi-item-label">Provider</div>
-        <select
-          class="sdpi-item-value select"
-          id="provider"
-          onchange="updateGlobal()"
-        >
-          <option value="weatherApi">Weather API</option>
-          <option value="openWeatherMap">Open Weather</option>
-        </select>
-      </div>
       <div class="sdpi-item">
         <details class="message info">
           <summary>
@@ -38,7 +27,7 @@
           id="apiKey"
           value=""
           onchange="updateGlobal()"
-          placeholder="Enter your WeatherApi Key"
+          placeholder="Enter your OpenWeatherMap API key"
           required
         />
       </div>
@@ -74,24 +63,9 @@
           onchange="updateSettings()"
         >
           <option value="0">On push</option>
-          <option value="600000">10 Minutes</option>
+          <option value="600000" selected>10 Minutes</option>
           <option value="1800000">30 Minutes</option>
           <option value="3600000">1 Hour</option>
-        </select>
-      </div>
-
-      <div class="sdpi-item">
-        <div class="sdpi-item-label">Display city name</div>
-        <select
-          class="sdpi-item-value select"
-          id="displayCity"
-          onchange="updateSettings()"
-        >
-          <option value="0">Hide</option>
-          <option value="1">Show in top left</option>
-          <option value="2">Show in top right</option>
-          <option value="3">Show in bottom left</option>
-          <option value="4">Show in bottom right</option>
         </select>
       </div>
 
@@ -108,12 +82,12 @@
       </div>
 
       <div class="sdpi-item">
-        <button class="sdpi-item-value" onclick="openPage(getProviderUrl())">
+        <button class="sdpi-item-value" onclick="openPage('home.openweathermap.org/api_keys')">
           Get my API key
         </button>
         <button
           class="sdpi-item-value"
-          onclick="openPage('github.com/JaouherK/streamDeck-weatherPlugin/issues/new?assignees=JaouherK&labels=bug&template=bug_report.md&title=Bug+report')"
+          onclick="openPage('github.com/garrettfaucher/streamdeck-openweather/issues')"
         >
           Report bug
         </button>

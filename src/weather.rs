@@ -21,21 +21,20 @@ fn deser_bool_or_str<'de, D: Deserializer<'de>>(d: D) -> Result<bool, D::Error> 
 pub struct WeatherSettings {
 	#[serde(rename = "cityName")]
 	pub city_name: String,
-	pub unit: String,           // "celsius" | "fahrenheit"
-	pub frequency: String,      // "0" | "600000" | "1800000" | "3600000" ms
-	#[serde(rename = "displayCity")]
-	pub display_city: u8,       // 0–4
+	pub unit: String,      // "celsius" | "fahrenheit"
+	pub frequency: String, // "0" | "600000" | "1800000" | "3600000" ms
 	#[serde(rename = "roundDegree", deserialize_with = "deser_bool_or_str")]
 	pub round_degree: bool,
 }
 
 impl WeatherSettings {
-	pub fn frequency_secs(&self) -> Option<u64> {
+	pub fn frequency_secs(&self) -> u64 {
 		self.frequency
 			.parse::<u64>()
 			.ok()
 			.filter(|&ms| ms > 0)
 			.map(|ms| ms / 1000)
+			.unwrap_or(600)
 	}
 
 	pub fn celsius(&self) -> bool {
@@ -62,9 +61,9 @@ async fn do_refresh(instance_id: &str) {
 		None => return,
 	};
 
-	let (api_key, provider) = {
+	let api_key = {
 		let g = GLOBAL.read().await;
-		(g.api_key.clone(), g.provider.clone())
+		g.api_key.clone()
 	};
 
 	if api_key.is_empty() || settings.city_name.is_empty() {
@@ -84,7 +83,6 @@ async fn do_refresh(instance_id: &str) {
 
 	match fetch_weather(
 		&client,
-		&provider,
 		&api_key,
 		&settings.city_name,
 		settings.celsius(),
@@ -140,21 +138,14 @@ impl Action for WeatherAction {
 					break;
 				};
 
-				let freq = SETTINGS
+				let secs = SETTINGS
 					.get(&instance_id)
-					.and_then(|s| s.frequency_secs());
+					.map(|s| s.frequency_secs())
+					.unwrap_or(600);
 
-				match freq {
-					Some(secs) => {
-						tokio::select! {
-							_ = tokio::time::sleep(std::time::Duration::from_secs(secs)) => {}
-							_ = notify.notified() => {}
-						}
-					}
-					None => {
-						// Manual only: wait indefinitely until a key press wakes us.
-						notify.notified().await;
-					}
+				tokio::select! {
+					_ = tokio::time::sleep(std::time::Duration::from_secs(secs)) => {}
+					_ = notify.notified() => {}
 				}
 			}
 		});

@@ -10,7 +10,6 @@ use tokio::sync::RwLock;
 #[derive(Debug, Default, Clone)]
 pub struct GlobalSettings {
 	pub api_key: String,
-	pub provider: String,
 }
 
 pub static GLOBAL: LazyLock<RwLock<GlobalSettings>> = LazyLock::new(Default::default);
@@ -29,15 +28,10 @@ impl GlobalEventHandler for Handler {
 	) -> OpenActionResult<()> {
 		let settings = &event.payload.settings;
 		let api_key = settings["apiKey"].as_str().unwrap_or("").to_string();
-		let provider = settings["provider"]
-			.as_str()
-			.unwrap_or("weatherApi")
-			.to_string();
 
 		{
 			let mut g = GLOBAL.write().await;
 			g.api_key = api_key;
-			g.provider = provider;
 		}
 
 		// Trigger a refresh on all visible instances once the key is available.

@@ -2,7 +2,7 @@
 	"Name": "Open Weather",
 	"Author": "Garrett Faucher",
 	"Version": "0.1.0",
-	"Description": "Display current weather on a Stream Deck key using WeatherAPI or OpenWeatherMap",
+	"Description": "Display current weather on a Stream Deck key using OpenWeatherMap",
 	"Icon": "icon",
 	"Category": "Open Weather",
 	"PropertyInspectorPath": "pi/main_pi.html",
@@ -29,7 +29,11 @@
 			"Tooltip": "Show current temperature and animated weather icon for a city",
 			"Controllers": ["Keypad"],
 			"PropertyInspectorPath": "pi/main_pi.html",
-			"States": [{ "Image": "actionDefaultImage" }]
+			"States": [{
+				"Image": "imgs/weather",
+				"TitleAlignment": "bottom",
+				"FontSize": "10"
+			}]
 		}
 	]
 }

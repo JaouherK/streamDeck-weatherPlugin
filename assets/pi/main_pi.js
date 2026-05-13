@@ -41,15 +41,13 @@ function connectElgatoStreamDeckSocket(
     if (jsonObj.event === "didReceiveSettings") {
       const payload = jsonObj.payload.settings;
       initiateElement("cityName", payload.cityName);
-      initiateElement("frequency", payload.frequency, 0);
-      initiateElement("displayCity", payload.displayCity, 0);
+      initiateElement("frequency", payload.frequency, 600000);
       initiateElement("unit", payload.unit, "celsius");
       initiateElement("roundDegree", String(payload.roundDegree), "true");
     }
     if (jsonObj.event === "didReceiveGlobalSettings") {
       const payload = jsonObj.payload.settings;
       initiateElement("apiKey", payload.apiKey);
-      initiateElement("provider", payload.provider, "weatherApi");
       const el = document.querySelector(".sdpi-wrapper");
       el && el.classList.remove("hidden");
     }
@@ -71,9 +69,6 @@ function updateSettings() {
     payload.frequency = document.getElementById("frequency").value;
     payload.unit = document.getElementById("unit").value;
     payload.roundDegree = document.getElementById("roundDegree").value === "true";
-    payload.displayCity = parseInt(
-      document.getElementById("displayCity").value
-    );
     const json = {
       event: "setSettings",
       context: uuid,
@@ -86,7 +81,6 @@ function updateSettings() {
 function updateGlobal() {
   if (websocket && websocket.readyState === 1) {
     let payload = {};
-    payload.provider = document.getElementById("provider").value;
     payload.apiKey = document.getElementById("apiKey").value;
     const json = {
       event: "setGlobalSettings",
@@ -109,16 +103,3 @@ function openPage(site) {
   }
 }
 
-function getProviderUrl() {
-  const provider = document.getElementById("provider").value || "weatherApi";
-  let url;
-  switch (provider) {
-    case "weatherApi":
-      url = "weatherapi.com/my/";
-      break;
-    case "openWeatherMap":
-      url = "home.openweathermap.org/api_keys";
-      break;
-  }
-  return url;
-}

@@ -1,4 +1,4 @@
-use crate::icon_map::{meteocon_url, owm_icon, wapi_icon};
+use crate::icon_map::{meteocon_url, owm_icon};
 use anyhow::{Result, anyhow};
 use serde::Deserialize;
 
@@ -10,16 +10,12 @@ pub struct WeatherResult {
 
 pub async fn fetch_weather(
 	client: &reqwest::Client,
-	provider: &str,
 	api_key: &str,
 	city: &str,
 	celsius: bool,
 	round: bool,
 ) -> Result<WeatherResult> {
-	match provider {
-		"openWeatherMap" => fetch_owm(client, api_key, city, celsius, round).await,
-		_ => fetch_wapi(client, api_key, city, celsius, round).await,
-	}
+	fetch_owm(client, api_key, city, celsius, round).await
 }
 
 // ── OpenWeatherMap ────────────────────────────────────────────────────────────
@@ -72,56 +68,6 @@ async fn fetch_owm(
 	})
 }
 
-// ── WeatherAPI ────────────────────────────────────────────────────────────────
-
-#[derive(Deserialize)]
-struct WapiCondition {
-	code: u32,
-}
-
-#[derive(Deserialize)]
-struct WapiCurrent {
-	temp_c: f64,
-	temp_f: f64,
-	is_day: u8,
-	condition: WapiCondition,
-}
-
-#[derive(Deserialize)]
-struct WapiResponse {
-	current: WapiCurrent,
-}
-
-async fn fetch_wapi(
-	client: &reqwest::Client,
-	api_key: &str,
-	city: &str,
-	celsius: bool,
-	round: bool,
-) -> Result<WeatherResult> {
-	let url = format!("https://api.weatherapi.com/v1/current.json?key={api_key}&q={city}&aqi=no");
-	let resp: WapiResponse = client
-		.get(&url)
-		.send()
-		.await?
-		.error_for_status()?
-		.json()
-		.await?;
-
-	let is_day = resp.current.is_day == 1;
-	let temp = if celsius {
-		resp.current.temp_c
-	} else {
-		resp.current.temp_f
-	};
-	let icon_name = wapi_icon(resp.current.condition.code, is_day);
-
-	Ok(WeatherResult {
-		temperature: format_temp(temp, celsius, round),
-		icon_url: meteocon_url(icon_name),
-	})
-}
-
 // ── Shared helpers ────────────────────────────────────────────────────────────
 
 fn format_temp(val: f64, celsius: bool, round: bool) -> String {
@@ -143,8 +89,8 @@ pub async fn fetch_icon_data_url(client: &reqwest::Client, icon_url: &str) -> Re
 		.await?;
 	use base64::Engine as _;
 	let b64 = base64::engine::general_purpose::STANDARD.encode(&bytes);
-	// Animated meteocons are SVG files — pass the content type through so the
-	// host renders them with CSS animation support.
+	// Icons are SVG — OpenDeck rasterizes to a single JPEG frame via canvas,
+	// so animation never plays; the static frame is what renders on the key.
 	Ok(format!("data:image/svg+xml;base64,{b64}"))
 }
 
