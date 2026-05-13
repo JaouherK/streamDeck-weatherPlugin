@@ -3,9 +3,18 @@ use crate::providers::{fetch_icon_data_url, fetch_weather, make_client};
 use async_trait::async_trait;
 use dashmap::DashMap;
 use openaction::*;
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize};
 use std::sync::{Arc, LazyLock};
 use tokio::sync::Notify;
+
+fn deser_bool_or_str<'de, D: Deserializer<'de>>(d: D) -> Result<bool, D::Error> {
+	use serde::de::Error;
+	match serde_json::Value::deserialize(d)? {
+		serde_json::Value::Bool(b) => Ok(b),
+		serde_json::Value::String(s) => Ok(s != "false"),
+		_ => Err(D::Error::custom("expected bool or string for roundDegree")),
+	}
+}
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default)]
 #[serde(default)]
@@ -16,7 +25,7 @@ pub struct WeatherSettings {
 	pub frequency: String,      // "0" | "600000" | "1800000" | "3600000" ms
 	#[serde(rename = "displayCity")]
 	pub display_city: u8,       // 0–4
-	#[serde(rename = "roundDegree")]
+	#[serde(rename = "roundDegree", deserialize_with = "deser_bool_or_str")]
 	pub round_degree: bool,
 }
 
