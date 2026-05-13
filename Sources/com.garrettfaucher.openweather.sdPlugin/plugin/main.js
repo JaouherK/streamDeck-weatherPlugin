@@ -18,6 +18,7 @@ if (!port || !pluginUUID || !registerEvent) {
 let apiKey = "";
 let provider = "";
 const buttons = [];
+const intervals = new Map();
 
 const ws = new WebSocket(`ws://localhost:${port}`);
 
@@ -180,8 +181,13 @@ function getWeather(jsonObj, context) {
   }
 
   doFetch(context, cityName, unit, roundDegree);
+
+  if (intervals.has(context)) {
+    clearInterval(intervals.get(context));
+    intervals.delete(context);
+  }
   if (frequency) {
-    setInterval(() => doFetch(context, cityName, unit, roundDegree), frequency);
+    intervals.set(context, setInterval(() => doFetch(context, cityName, unit, roundDegree), frequency));
   }
 }
 
