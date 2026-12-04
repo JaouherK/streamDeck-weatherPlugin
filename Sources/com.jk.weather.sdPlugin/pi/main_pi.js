@@ -12,7 +12,8 @@ function connectElgatoStreamDeckSocket(
   uuid = inPropertyInspectorUUID;
   actionInfo = JSON.parse(inActionInfo);
 
-  websocket = new WebSocket("ws://localhost:" + inPort);
+  // See the note in plugin/main.js: OpenDeck binds IPv4-only.
+  websocket = new WebSocket("ws://127.0.0.1:" + inPort);
 
   websocket.onopen = function () {
     // WebSocket is connected, register the Property Inspector
@@ -50,6 +51,7 @@ function connectElgatoStreamDeckSocket(
       const payload = jsonObj.payload.settings;
       initiateElement("apiKey", payload.apiKey);
       initiateElement("provider", payload.provider, "weatherApi");
+      applyProviderUi();
       const el = document.querySelector(".sdpi-wrapper");
       el && el.classList.remove("hidden");
     }
@@ -83,7 +85,26 @@ function updateSettings() {
   }
 }
 
+// Open-Meteo needs no account, so hide the key field and relabel the button
+// rather than leaving a required-looking input that must stay empty.
+function applyProviderUi() {
+  const provider = document.getElementById("provider").value || "weatherApi";
+  const keyless = provider === "openMeteo";
+
+  const container = document.getElementById("apiKeyContainer");
+  if (container) container.style.display = keyless ? "none" : "";
+
+  const key = document.getElementById("apiKey");
+  if (key) key.required = !keyless;
+
+  const button = document.getElementById("apiKeyButton");
+  if (button) {
+    button.textContent = keyless ? "About Open-Meteo" : "Get my API key";
+  }
+}
+
 function updateGlobal() {
+  applyProviderUi();
   if (websocket && websocket.readyState === 1) {
     let payload = {};
     payload.provider = document.getElementById("provider").value;
@@ -118,6 +139,9 @@ function getProviderUrl() {
       break;
     case "openWeatherMap":
       url = "home.openweathermap.org/api_keys";
+      break;
+    case "openMeteo":
+      url = "open-meteo.com/en/docs";
       break;
   }
   return url;

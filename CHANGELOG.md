@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.2] - 2026-12-04
+
+### Added
+
+- Open-Meteo provider, which needs no API key. The city is geocoded once and
+  cached; the WMO weather code is mapped onto the OpenWeatherMap icon set
+- "Show in top center" and "Show in bottom center" options for the city name
+- Linux in the manifest's OS list (tested with OpenDeck)
+
+### Fixed
+
+- Auto-refresh now works without a key press: the timer is armed on
+  `willAppear` / `didReceiveSettings`, the API key is requested as soon as the
+  socket opens, and switching pages no longer restarts the countdown, so
+  30 and 60 minute intervals actually fire
+- A temperature of exactly 0 displayed as "NaN"
+- City names with spaces or `&` built a malformed request URL
+- An icon that failed to load left the button with no image
+- The city name was wider than the key, so left and right positions looked
+  the same. It now shrinks to fit (then shortens with "…"), has a dark outline,
+  keeps the spelling as typed, and the image is drawn at 144px
+- "On push" buttons redraw at once when the city position changes
+- WebSocket connects to `127.0.0.1` instead of `localhost`, which avoids an
+  IPv6 stall on Linux hosts whose socket is IPv4 only
+- Font fallbacks for systems without Arial
+
 ## [2.1.2] - 2020-06-25
 
 ### Added

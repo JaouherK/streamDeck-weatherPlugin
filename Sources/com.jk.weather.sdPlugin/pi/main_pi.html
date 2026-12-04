@@ -18,6 +18,7 @@
         >
           <option value="weatherApi">Weather API</option>
           <option value="openWeatherMap">Open Weather</option>
+          <option value="openMeteo">Open-Meteo (no key needed)</option>
         </select>
       </div>
       <div class="sdpi-item">
@@ -31,7 +32,7 @@
 
       <div class="sdpi-heading">API SETUP</div>
 
-      <div class="sdpi-item">
+      <div class="sdpi-item" id="apiKeyContainer">
         <div class="sdpi-item-label">API Key</div>
         <input
           class="sdpi-item-value"
@@ -89,8 +90,10 @@
         >
           <option value="0">Hide</option>
           <option value="1">Show in top left</option>
+          <option value="5">Show in top center</option>
           <option value="2">Show in top right</option>
           <option value="3">Show in bottom left</option>
+          <option value="6">Show in bottom center</option>
           <option value="4">Show in bottom right</option>
         </select>
       </div>
@@ -108,7 +111,11 @@
       </div>
 
       <div class="sdpi-item">
-        <button class="sdpi-item-value" onclick="openPage(getProviderUrl())">
+        <button
+          class="sdpi-item-value"
+          id="apiKeyButton"
+          onclick="openPage(getProviderUrl())"
+        >
           Get my API key
         </button>
         <button

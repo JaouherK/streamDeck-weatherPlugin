@@ -23,7 +23,7 @@
   "Icon": "resources/pluginIcon",
   "PropertyInspectorPath": "pi/main_pi.html",
   "URL": "https://github.com/JaouherK",
-  "Version": "2.1.2",
+  "Version": "2.2.2",
   "OS": [
     {
       "Platform": "mac",
@@ -32,6 +32,10 @@
     {
       "Platform": "windows",
       "MinimumVersion": "10"
+    },
+    {
+      "Platform": "linux",
+      "MinimumVersion": "0"
     }
   ],
   "Software": {
